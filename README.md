@@ -4,13 +4,14 @@ The KeyControl KMS Plugin v2.0 implements the Kubernetes KMS API v2 specificatio
 
 ## Prerequisites
 
- * Kubernetes cluster version 1.10.0 or later
+ * Kubernetes cluster version 1.29 or later (KMS v2 API)
  * KeyControl version 5.1 or later
- * Golang must be installed on the server you want to build the plugin. Running the plugin doesn't require Golang. 
+ * Go 1.26.10 or later must be installed on the server where you build the plugin (v2.1.0 was built with Go 1.26.11). The Makefile expects go at /usr/local/go/bin/go. Running the plugin doesn't require Go.
+ * Python 3 with the cryptography package (`pip3 install cryptography`) on the machine where you run kms_plugin_setup.py.
 
 ## **Important: Enable TLS 1.2 in KeyControl Vault for Compatibility**
 
-If you are using **Entrust KeyControl Vault version 10.4.x**, you must enable **TLS 1.2** for compatibility with the KMS plugin, as TLS 1.3 is not supported.
+If you are using **Entrust KeyControl Vault version 10.4 or later**, you must enable **TLS 1.2** for compatibility with the KMS plugin, as TLS 1.3 is not supported (KeyControl Vault allows only TLS 1.3 by default since 10.4).
 
 ### **Steps to Enable TLS 1.2:**
 1. **Log in** to the KeyControl web interface.
@@ -63,6 +64,10 @@ Certificate bundle downloaded from KeyControl needs to be unpacked before it can
    ```$ ./kms_plugin_setup.py show_client_cert <path to certificate bundle> > client_cert.pem``` 
    
    ```$ ./kms_plugin_setup.py show_ca_cert <path to certificate bundle> > ca_cert.pem```
+
+   If the client certificate in the bundle is password-protected (a .p12 file), the script prompts for the password. For non-interactive use, pass it with --password:
+
+   ```$ ./kms_plugin_setup.py show_client_cert <path to certificate bundle> --password "your-password" > client_cert.pem```
 
 4. Create a configuration file (kms_plugin.conf) as follows to store KMS Plugin configuration.
 
